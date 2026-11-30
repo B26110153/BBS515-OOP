@@ -1,0 +1,21 @@
+1. Calisan sınıfındaki ad ve maas neden alt sınıflarda tekrar tanımlanmamalıdır?
+Bu alanlar üst sınıfta zaten tanımlanmıştır ve kalıtım yoluyla alt sınıflara aktarılır. 
+Tekrar tanımlamak aynı nesnede ayrı alanlar oluşmasına ve bilgilerin karışmasına neden olabilir.
+Ortak alanların Calisan sınıfında tutulması kod tekrarını azaltır.
+
+
+2. Alt sınıflarda super(ad, maas) çağrısı kaldırılırsa ne olur?
+Derleme hatası oluşur. 
+Calisan sınıfında yalnızca ad ve maas parametrelerini alan constructor vardır; 
+parametresiz constructor bulunmamaktadır.
+
+
+3. Override edilen bilgileriYazdir() metodunda super.bilgileriYazdir() çağrılmazsa ne değişir?
+Üst sınıfın bilgileriYazdir() metodu çalıştırılmaz. Bu nedenle çalışan adı ve maaşı ekrana yazılmaz.
+Alt sınıfta yazdırılan görev ve vardiya veya bölge bilgileri görünmeye devam eder.
+
+
+4. Calisan c = new Resepsiyonist("Ayşe Demir", 32000, "Gündüz"); yazılıp c.bilgileriYazdir() çağrılırsa hangi metot çalışır?
+Resepsiyonist sınıfında override edilen bilgileriYazdir() metodu çalışır. 
+Referansın türü Calisan olsa da oluşturulan nesne Resepsiyonist türündedir. 
+Çok biçimlilik (polymorphism) ve dinamik metot seçimiyle sağlanır.
